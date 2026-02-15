@@ -10,8 +10,19 @@ class Berita extends Model
     use HasFactory;
 
     protected $fillable = [
-        'judul', 'kategori', 'gambar', 'gambar_detail',
-        'deskripsi_singkat', 'konten', 'user_id'
+        'judul', 
+        'kategori', 
+        'tanggal',  // Tambahkan field tanggal
+        'gambar', 
+        'gambar_detail',
+        'deskripsi_singkat', 
+        'konten', 
+        'user_id'
+    ];
+
+    // Cast tanggal sebagai date agar Laravel menanganinya dengan benar
+    protected $casts = [
+        'tanggal' => 'date',
     ];
 
     public function user() {

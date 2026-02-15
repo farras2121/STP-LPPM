@@ -38,7 +38,6 @@ class PublicController extends Controller
         return view('public.dokumentasi.index', compact('dokumentasi'));
     }
 
-    // 🔴 Tambahkan ini
     public function detailDokumentasi($id)
     {
         $dok = Dokumentasi::findOrFail($id);

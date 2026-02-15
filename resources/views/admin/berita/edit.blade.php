@@ -3,6 +3,8 @@
 @section('title', 'Edit Berita: ' . $berita->judul)
 
 @section('content')
+@vite('resources/css/app.css')
+
 
 <div class="max-w-5xl mx-auto p-8 bg-white rounded-2xl shadow-xl">
     <h2 class="text-3xl font-bold mb-8 text-maroon border-b pb-3">Edit Berita: <span class="text-gray-700">{{ $berita->judul }}</span></h2>
@@ -35,14 +37,19 @@
         <!-- Kategori -->
         <div>
             <label for="kategori" class="block font-semibold text-gray-700 mb-2">Kategori</label>
-            <select name="kategori" id="kategori" required
-                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon focus:border-maroon focus:outline-none">
-                <option value="" disabled>Pilih Kategori</option>
-                @foreach(['Prestasi', 'Kegiatan', 'Pengumuman', 'Akademik', 'Ekstrakurikuler', 'PPDB', 'Umum'] as $cat)
-                    <option value="{{ $cat }}" {{ old('kategori', $berita->kategori) == $cat ? 'selected' : '' }}>{{ $cat }}</option>
-                @endforeach
-            </select>
+            <input type="text" name="kategori" id="kategori" required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon focus:border-maroon focus:outline-none"
+                placeholder="Pilih Kategori"
+                value="{{ old('kategori', $berita->kategori) }}">
         </div>
+
+        <!-- Tanggal -->
+<div>
+    <label for="tanggal" class="block font-semibold text-gray-700 mb-2">Tanggal Berita</label>
+    <input type="date" name="tanggal" id="tanggal" required
+        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon focus:border-maroon focus:outline-none"
+        value="{{ old('tanggal', $berita->tanggal ? \Carbon\Carbon::parse($berita->tanggal)->format('Y-m-d') : '') }}">
+</div>
 
         <!-- Gambar Thumbnail -->
         <div>

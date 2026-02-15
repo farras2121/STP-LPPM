@@ -1,0 +1,37 @@
+/* resources/css/program-kerja.css */
+
+/* --- Fade In Animations --- */
+@keyframes fadeInMove {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Kelas untuk Fade In yang Halus */
+.animate-fade-in-item {
+    animation: fadeInMove 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    opacity: 0; 
+    transform: translateY(20px);
+}
+
+/* Animation Delays untuk urutan muncul yang rapi */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.5s; }
+.delay-4 { animation-delay: 0.7s; }
+.delay-5 { animation-delay: 0.9s; }
+
+/* Custom section hover effect (opsional agar lebih interaktif) */
+section.bg-white {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section.bg-white:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(139, 0, 0, 0.1);
+}

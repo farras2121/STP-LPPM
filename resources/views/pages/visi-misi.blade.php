@@ -1,35 +1,12 @@
-<!-- resources/views/visi-misi.blade.php -->
-
 @extends('layouts.app')
 
 @section('title', 'Visi & Misi LPPM STP Bogor')
 
-{{-- Push Styles ke head --}}
 @push('styles')
-<style>
-    /* Fade In Up Animation */
-    @keyframes fadeInUp {
-        0% {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        100% {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
+    {{-- Memanggil CSS Khusus Visi Misi menggunakan Vite --}}
+    <link rel="stylesheet" href="{{ asset('css/visi-misi.css') }}">
+    @vite('resources/css/app.css')
 
-    .fade-in-up {
-        opacity: 0;
-        animation: fadeInUp 0.8s ease-out forwards;
-    }
-
-    /* Delay helper classes */
-    .delay-1 { animation-delay: 0.2s; }
-    .delay-2 { animation-delay: 0.4s; }
-    .delay-3 { animation-delay: 0.6s; }
-    .delay-4 { animation-delay: 0.8s; }
-</style>
 @endpush
 
 @section('content')

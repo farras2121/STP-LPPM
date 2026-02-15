@@ -1,0 +1,30 @@
+/* resources/css/admin-berita-create.css */
+
+.bg-maroon { 
+    background-color: #8B0000; 
+}
+
+.bg-maroon-dark { 
+    background-color: #6a0000; 
+}
+
+.text-maroon { 
+    color: #8B0000; 
+}
+
+/* Custom focus ring for maroon theme */
+.focus\:ring-maroon:focus {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(139 0 0 / var(--tw-ring-opacity));
+}
+
+/* Smooth transitions for form elements */
+input, select, textarea {
+    transition: all 0.3s ease;
+}
+
+/* Form container specific shadow and radius */
+.form-card {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+

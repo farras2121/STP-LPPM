@@ -3,7 +3,7 @@
 @section('title', 'Dokumentasi Admin')
 
 @section('content')
-<div class="space-y-8 fade-in-up">
+<div class="fade-in-up w-full px-6 lg:px-8 space-y-8">
     <!-- Header Section -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
         <div>

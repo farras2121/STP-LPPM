@@ -3,6 +3,8 @@
 @section('title', 'Edit Berita - Admin LPPM STP Bogor')
 
 @section('content')
+@vite('resources/css/app.css')
+
 <div class="container mx-auto py-10">
     <h1 class="text-3xl font-bold mb-6">Edit Berita</h1>
 

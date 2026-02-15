@@ -4,6 +4,8 @@
 @section('title', 'Hak Cipta & HKI LPPM STP Bogor')
 
 @section('content')
+@vite('resources/css/app.css')
+
     <div class="max-w-4xl mx-auto py-8">
         <h1 class="text-4xl font-serif font-bold text-red-800 mb-10 text-center border-b-4 border-red-800 pb-2">
             Daftar Hak Kekayaan Intelektual (HKI)

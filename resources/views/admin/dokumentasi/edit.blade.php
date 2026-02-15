@@ -3,6 +3,8 @@
 @section('title', 'Edit Dokumentasi')
 
 @section('content')
+@vite('resources/css/app.css')
+
 <div class="space-y-6">
     <!-- Header Section -->
     <div class="flex items-center justify-between">

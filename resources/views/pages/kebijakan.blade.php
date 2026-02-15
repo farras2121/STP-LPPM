@@ -2,46 +2,14 @@
 
 @section('title', 'Kebijakan LPPM STP Bogor')
 
+@push('styles')
+    {{-- Memanggil CSS Khusus Kebijakan --}}
+    <link rel="stylesheet" href="{{ asset('css/kebijakan.css') }}">
+    @vite('resources/css/app.css')
+
+@endpush
+
 @section('content')
-
-    @push('styles')
-    <style>
-        /* --- Fade In Animations (Consistent Style) --- */
-        @keyframes fadeInMove {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Kelas untuk Fade In yang Halus */
-        .animate-fade-in-item {
-            /* Durasi dan fungsi kecepatan untuk kehalusan */
-            animation: fadeInMove 1.0s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-            opacity: 0; /* Pastikan elemen tersembunyi sebelum animasi dimulai */
-            transform: translateY(20px);
-        }
-
-        /* Animation Delays untuk urutan muncul yang rapi */
-        .delay-1 {
-            animation-delay: 0.1s;
-        }
-        .delay-2 {
-            animation-delay: 0.3s;
-        }
-        .delay-3 {
-            animation-delay: 0.5s;
-        }
-        .delay-4 {
-            animation-delay: 0.7s;
-        }
-    </style>
-    @endpush
-
     <div class="max-w-4xl mx-auto py-8">
         {{-- Judul Halaman --}}
         <h1 class="text-4xl font-serif font-bold text-red-800 mb-10 text-center border-b-4 border-red-800 pb-2 animate-fade-in-item delay-1">
@@ -55,7 +23,7 @@
 
         <div class="space-y-12">
             
-            {{-- Bagian 1: Kebijakan Penelitian (Warna diubah dari biru ke red-800) --}}
+            {{-- Bagian 1: Kebijakan Penelitian --}}
             <section class="p-6 bg-white rounded-xl shadow-lg border-l-4 border-red-800 animate-fade-in-item delay-3">
                 <h2 class="text-2xl font-bold text-red-800 mb-4 flex items-center">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-red-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -64,14 +32,14 @@
                     Kebijakan Bidang Penelitian
                 </h2>
                 <ol class="list-decimal list-inside space-y-3 text-gray-700 leading-relaxed text-base ml-4">
-                    <li>**Fokus Riset:** Penelitian wajib berfokus pada tema-tema Pariwisata terapan (sesuai roadmap) yang mendukung pengembangan industri dan masyarakat lokal.</li>
-                    <li>**Etika Penelitian:** Setiap penelitian harus melalui proses *ethical clearance* dan menjunjung tinggi integritas akademik.</li>
-                    <li>**Kewajiban Publikasi:** Hasil penelitian wajib dipublikasikan di jurnal yang terindeks (SINTA atau Scopus) sebagai prasyarat pembiayaan dan kenaikan jabatan akademik.</li>
-                    <li>**Pendaftaran HKI:** Dosen didorong untuk mendaftarkan Paten atau Hak Cipta atas luaran penelitian inovatif.</li>
+                    <li><strong>Fokus Riset:</strong> Penelitian wajib berfokus pada tema-tema Pariwisata terapan (sesuai roadmap) yang mendukung pengembangan industri dan masyarakat lokal.</li>
+                    <li><strong>Etika Penelitian:</strong> Setiap penelitian harus melalui proses <em>ethical clearance</em> dan menjunjung tinggi integritas akademik.</li>
+                    <li><strong>Kewajiban Publikasi:</strong> Hasil penelitian wajib dipublikasikan di jurnal yang terindeks (SINTA atau Scopus) sebagai prasyarat pembiayaan dan kenaikan jabatan akademik.</li>
+                    <li><strong>Pendaftaran HKI:</strong> Dosen didorong untuk mendaftarkan Paten atau Hak Cipta atas luaran penelitian inovatif.</li>
                 </ol>
             </section>
 
-            {{-- Bagian 2: Kebijakan Pengabdian Masyarakat (PkM) (Warna diubah dari hijau ke red-800) --}}
+            {{-- Bagian 2: Kebijakan Pengabdian Masyarakat (PkM) --}}
             <section class="p-6 bg-white rounded-xl shadow-lg border-l-4 border-red-800 animate-fade-in-item delay-4">
                 <h2 class="text-2xl font-bold text-red-800 mb-4 flex items-center">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-red-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -81,10 +49,10 @@
                     Kebijakan Bidang Pengabdian Masyarakat
                 </h2>
                 <ol class="list-decimal list-inside space-y-3 text-gray-700 leading-relaxed text-base ml-4">
-                    <li>**Keterlibatan Mitra:** Pelaksanaan PkM wajib melibatkan mitra (masyarakat, UMKM, atau pemerintah daerah) untuk menjamin keberlanjutan dampak.</li>
-                    <li>**Orientasi Kewirausahaan:** Program PkM diarahkan untuk menciptakan atau mendukung produk/layanan yang berpotensi meningkatkan perekonomian mitra.</li>
-                    <li>**Dokumentasi dan Pelaporan:** Setiap kegiatan PkM wajib didokumentasikan secara lengkap, termasuk bukti fisik, dan dilaporkan sesuai format standar LPPM.</li>
-                    <li>**Integrasi Mahasiswa:** Mendorong keterlibatan aktif mahasiswa dalam proyek PkM sebagai bagian dari proses pembelajaran.</li>
+                    <li><strong>Keterlibatan Mitra:</strong> Pelaksanaan PkM wajib melibatkan mitra (masyarakat, UMKM, atau pemerintah daerah) untuk menjamin keberlanjutan dampak.</li>
+                    <li><strong>Orientasi Kewirausahaan:</strong> Program PkM diarahkan untuk menciptakan atau mendukung produk/layanan yang berpotensi meningkatkan perekonomian mitra.</li>
+                    <li><strong>Dokumentasi dan Pelaporan:</strong> Setiap kegiatan PkM wajib didokumentasikan secara lengkap, termasuk bukti fisik, dan dilaporkan sesuai format standar LPPM.</li>
+                    <li><strong>Integrasi Mahasiswa:</strong> Mendorong keterlibatan aktif mahasiswa dalam proyek PkM sebagai bagian dari proses pembelajaran.</li>
                 </ol>
             </section>
         </div>

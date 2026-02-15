@@ -1,0 +1,388 @@
+/* resources/css/global.css */
+
+/* Pengaturan Font Global */
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #fef2f2 0%, #ffffff 50%, #fef2f2 100%);
+    min-height: 100vh;
+}
+
+/* ============================================ */
+/* NAVBAR BUBBLE STYLE (iPhone-like)           */
+/* ============================================ */
+
+/* Container untuk navbar bubble */
+.navbar-bubble-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    width: 95%;
+    max-width: 1400px;
+}
+
+/* Navbar Bubble Effect */
+.navbar-bubble {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 30px;
+    padding: 12px 24px;
+    box-shadow: 
+        0 8px 32px rgba(139, 0, 0, 0.1),
+        0 2px 8px rgba(0, 0, 0, 0.05),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-bubble:hover {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 
+        0 12px 40px rgba(139, 0, 0, 0.15),
+        0 4px 12px rgba(0, 0, 0, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+/* Logo Container dengan bubble effect */
+.logo-bubble {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(139, 0, 0, 0.05);
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.logo-bubble:hover {
+    background: rgba(139, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.logo-bubble img {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(139, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.logo-bubble:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(139, 0, 0, 0.3);
+}
+
+/* Navigation Links Bubble */
+.nav-links-bubble {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link-bubble {
+    position: relative;
+    padding: 10px 20px;
+    border-radius: 18px;
+    color: #4a5568;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+}
+
+.nav-link-bubble:hover {
+    background: rgba(139, 0, 0, 0.08);
+    color: #8B0000;
+    transform: translateY(-2px);
+}
+
+.nav-link-bubble.active {
+    background: rgba(139, 0, 0, 0.12);
+    color: #8B0000;
+    font-weight: 600;
+}
+
+/* Dropdown Bubble */
+.dropdown-bubble {
+    position: relative;
+}
+
+.dropdown-toggle-bubble {
+    padding: 10px 20px;
+    border-radius: 18px;
+    color: #4a5568;
+    font-weight: 500;
+    font-size: 14px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dropdown-toggle-bubble:hover {
+    background: rgba(139, 0, 0, 0.08);
+    color: #8B0000;
+    transform: translateY(-2px);
+}
+
+.dropdown-menu-bubble {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    min-width: 220px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 20px;
+    padding: 8px;
+    box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.12),
+        0 4px 12px rgba(0, 0, 0, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+}
+
+.dropdown-bubble:hover .dropdown-menu-bubble,
+.dropdown-menu-bubble:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-item-bubble {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 14px;
+    color: #4a5568;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.dropdown-item-bubble:last-child {
+    margin-bottom: 0;
+}
+
+.dropdown-item-bubble:hover {
+    background: rgba(139, 0, 0, 0.1);
+    color: #8B0000;
+    transform: translateX(4px);
+}
+
+/* Auth Button Bubble */
+.auth-button-bubble {
+    padding: 10px 24px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #8B0000 0%, #6d0000 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(139, 0, 0, 0.3);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-button-bubble:hover {
+    background: linear-gradient(135deg, #a30000 0%, #8B0000 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 0, 0, 0.4);
+    color: white;
+}
+
+/* Mobile Menu Toggle Bubble */
+.mobile-menu-toggle-bubble {
+    display: none;
+    padding: 10px;
+    border-radius: 14px;
+    background: rgba(139, 0, 0, 0.08);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-toggle-bubble:hover {
+    background: rgba(139, 0, 0, 0.15);
+    transform: scale(1.05);
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+    .navbar-bubble-container {
+        top: 12px;
+        width: 96%;
+    }
+    
+    .navbar-bubble {
+        padding: 10px 16px;
+        border-radius: 24px;
+    }
+    
+    .nav-links-bubble {
+        display: none;
+    }
+    
+    .mobile-menu-toggle-bubble {
+        display: block;
+    }
+    
+    .nav-links-mobile-bubble {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-radius: 20px;
+        padding: 12px;
+        box-shadow: 
+            0 12px 40px rgba(0, 0, 0, 0.12),
+            inset 0 1px 1px rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .nav-links-mobile-bubble.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    
+    .nav-link-bubble,
+    .dropdown-toggle-bubble {
+        width: 100%;
+        text-align: left;
+        margin-bottom: 4px;
+    }
+    
+    .dropdown-menu-bubble {
+        position: static;
+        transform: none;
+        margin-top: 8px;
+        margin-left: 12px;
+    }
+}
+
+/* Animasi Pulse pada Logo */
+.logo-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Scroll Effect - Navbar lebih solid saat scroll */
+.navbar-bubble-scrolled {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 
+        0 12px 40px rgba(139, 0, 0, 0.15),
+        0 4px 12px rgba(0, 0, 0, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+/* Spacing untuk konten agar tidak tertutup navbar */
+.page-content {
+    padding-top: 100px;
+}
+
+/* Icon styling untuk dropdown */
+.dropdown-icon {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-bubble:hover .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+/* Divider dalam dropdown */
+.dropdown-divider-bubble {
+    height: 1px;
+    background: rgba(139, 0, 0, 0.1);
+    margin: 8px 0;
+}
+
+/* Badge notification bubble */
+.notification-badge-bubble {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    background: #ef4444;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-badge {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+/* Loading skeleton untuk navbar */
+.navbar-skeleton {
+    background: linear-gradient(90deg, 
+        rgba(255, 255, 255, 0.3) 0%, 
+        rgba(255, 255, 255, 0.5) 50%, 
+        rgba(255, 255, 255, 0.3) 100%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Hover effect untuk seluruh navbar */
+.navbar-bubble-container:hover .navbar-bubble {
+    transform: translateY(-2px);
+}
+
+/* Smooth transitions */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}

@@ -4,6 +4,8 @@
 @section('title', 'Buku Ajar & Referensi LPPM STP Bogor')
 
 @section('content')
+@vite('resources/css/app.css')
+
     <?php
     // Data Buku yang diekstrak dari PDF (di dalam konteks Blade untuk demonstrasi)
     $books = [

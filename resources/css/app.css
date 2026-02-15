@@ -2,8 +2,4 @@
 @tailwind components;
 @tailwind utilities;
 
-/* -- Custom CSS Tambahan -- */
-.garis-bawah-tebal {
-    border-bottom: 3px solid #b91c1c; /* Warna merah LPPM */
-}
-/* -- Akhir Custom CSS Tambahan -- */
+/* optional: custom tailwind layer */

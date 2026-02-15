@@ -1,0 +1,49 @@
+/* resources/css/admin-upload.css */
+
+.bg-maroon { background-color: #8B0000; }
+.bg-maroon-dark { background-color: #6a0000; }
+.text-maroon { color: #8B0000; }
+
+.focus\:ring-maroon:focus {
+    --tw-ring-color: #8B0000;
+}
+
+/* Transisi Hover Button */
+.hover\:bg-maroon-dark:hover {
+    background-color: #6a0000;
+}
+
+/* Styling Input & Placeholder */
+input::placeholder, 
+textarea::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+/* Container Animation */
+.form-container {
+    transition: all 0.3s ease;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Styling untuk preview gambar */
+.image-preview-box {
+    border: 2px solid #e5e7eb;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.image-preview-box:hover {
+    transform: scale(1.02);
+    border-color: #8B0000;
+}
+
+/* Custom File Input Decor */
+input[type="file"] {
+    cursor: pointer;
+}
+

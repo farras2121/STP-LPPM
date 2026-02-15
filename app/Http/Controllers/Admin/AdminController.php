@@ -43,6 +43,7 @@ class AdminController extends Controller
         $request->validate([
             'judul' => 'required|string|max:255',
             'kategori' => 'required|string|max:100',
+            'tanggal' => 'required|date', // TAMBAHKAN INI
             'gambar' => 'required|image|mimes:jpeg,jpg,png|max:10240', // 10MB
             'gambar_detail' => 'required|image|mimes:jpeg,jpg,png|max:20480', // 20MB
             'deskripsi_singkat' => 'required|string|max:500',
@@ -56,6 +57,7 @@ class AdminController extends Controller
         Berita::create([
             'judul' => $request->judul,
             'kategori' => $request->kategori,
+            'tanggal' => $request->tanggal, // TAMBAHKAN INI
             'gambar' => $gambarPath,
             'gambar_detail' => $gambarDetailPath,
             'deskripsi_singkat' => $request->deskripsi_singkat,
@@ -81,6 +83,7 @@ class AdminController extends Controller
         $request->validate([
             'judul' => 'required|string|max:255',
             'kategori' => 'required|string|max:100',
+            'tanggal' => 'required|date', // TAMBAHKAN INI
             'deskripsi_singkat' => 'required|string|max:500',
             'konten' => 'required|string',
             'gambar' => 'nullable|image|mimes:jpeg,jpg,png|max:10240',
@@ -104,6 +107,7 @@ class AdminController extends Controller
 
         $berita->judul = $request->judul;
         $berita->kategori = $request->kategori;
+        $berita->tanggal = $request->tanggal; // TAMBAHKAN INI
         $berita->deskripsi_singkat = $request->deskripsi_singkat;
         $berita->konten = $request->konten;
 

@@ -1,19 +1,28 @@
 @extends('admin.layout')
 
+@section('title', 'Tambah Berita Baru')
+
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/admin-berita-create.css') }}">
+@vite('resources/css/app.css')
+@endpush
+
 @section('content')
 
-<div class="max-w-5xl mx-auto p-8 bg-white rounded-2xl shadow-xl">
+<div class="max-w-5xl mx-auto p-8 bg-white rounded-2xl shadow-xl form-card">
     <h2 class="text-3xl font-bold mb-6 text-maroon">Tambah Berita Baru</h2>
 
+    {{-- Success Message --}}
     @if(session('success'))
-        <div class="bg-green-200 text-green-800 p-4 rounded mb-6">
+        <div class="bg-green-200 text-green-800 p-4 rounded-lg mb-6">
             {{ session('success') }}
         </div>
     @endif
 
+    {{-- Error Messages --}}
     @if($errors->any())
-        <div class="bg-red-200 text-red-800 p-4 rounded mb-6">
-            <ul class="list-disc pl-5">
+        <div class="bg-red-200 text-red-800 p-4 rounded-lg mb-6">
+            <ul class="list-disc pl-5 font-medium">
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -21,81 +30,132 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.berita.upload') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+    <form action="{{ route('admin.berita.upload') }}" 
+          method="POST" 
+          enctype="multipart/form-data" 
+          class="space-y-6">
         @csrf
 
-        <!-- Judul -->
+        {{-- Judul --}}
         <div>
-            <label for="judul" class="block font-bold mb-2">Judul Berita</label>
-            <input type="text" name="judul" id="judul" required
-                   class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-maroon focus:outline-none"
-                   placeholder="Masukkan judul berita">
+            <label class="block font-bold mb-2 text-gray-700">
+                Judul Berita
+            </label>
+            <input type="text" 
+                   name="judul" 
+                   required 
+                   value="{{ old('judul') }}"
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon focus:outline-none">
         </div>
 
-        <!-- Kategori -->
+        {{-- Kategori --}}
         <div>
-            <label for="kategori" class="block font-bold mb-2">Kategori</label>
-            <select name="kategori" id="kategori" required
-                    class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-maroon focus:outline-none">
-                <option value="" disabled selected>Pilih Kategori</option>
-                <option value="Prestasi">Prestasi</option>
-                <option value="Kegiatan">Kegiatan</option>
-                <option value="Pengumuman">Pengumuman</option>
-                <option value="Akademik">Akademik</option>
-                <option value="Ekstrakurikuler">Ekstrakurikuler</option>
-                <option value="PPDB">PPDB</option>
-                <option value="Umum">Umum</option>
+            <label class="block font-bold mb-2 text-gray-700">
+                Kategori
+            </label>
+            <select name="kategori" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon focus:outline-none bg-white">
+                <option value="" disabled {{ old('kategori') ? '' : 'selected' }}>
+                    Pilih Kategori
+                </option>
+                @foreach(['Prestasi', 'Kegiatan', 'Pengumuman', 'Akademik', 'Ekstrakurikuler', 'PPDB', 'Umum'] as $cat)
+                    <option value="{{ $cat }}" {{ old('kategori') == $cat ? 'selected' : '' }}>
+                        {{ $cat }}
+                    </option>
+                @endforeach
             </select>
         </div>
 
-        <!-- Thumbnail -->
+        {{-- TANGGAL (FIXED) --}}
         <div>
-            <label for="gambar" class="block font-bold mb-2">Gambar Thumbnail</label>
-            <input type="file" name="gambar" id="gambar" accept="image/*" required
-                   class="w-full border p-3 rounded-lg"
-                   onchange="previewImage(event, 'thumbnail-preview')">
-            <img id="thumbnail-preview" src="" class="mt-2 hidden w-48 h-48 object-cover rounded-lg shadow" alt="Preview Thumbnail">
+            <label class="block font-bold mb-2 text-gray-700">
+                Tanggal Publikasi
+            </label>
+            <input type="date"
+                   name="tanggal"
+                   id="tanggal"
+                   required
+                   value="{{ old('tanggal') }}"
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon focus:outline-none">
         </div>
 
-        <!-- Gambar Detail -->
-        <div>
-            <label for="gambar_detail" class="block font-bold mb-2">Gambar Detail</label>
-            <input type="file" name="gambar_detail" id="gambar_detail" accept="image/*" required
-                   class="w-full border p-3 rounded-lg"
-                   onchange="previewImage(event, 'detail-preview')">
-            <img id="detail-preview" src="" class="mt-2 hidden w-48 h-48 object-cover rounded-lg shadow" alt="Preview Detail">
+        {{-- Gambar --}}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block font-bold mb-2 text-gray-700">
+                    Gambar Thumbnail
+                </label>
+                <input type="file" 
+                       name="gambar" 
+                       accept="image/*" 
+                       required
+                       class="w-full border border-gray-300 p-2.5 rounded-lg"
+                       onchange="previewImage(event, 'thumbnail-preview')">
+                <img id="thumbnail-preview" 
+                     class="mt-3 hidden w-full h-56 object-cover rounded-lg shadow-md">
+            </div>
+
+            <div>
+                <label class="block font-bold mb-2 text-gray-700">
+                    Gambar Detail
+                </label>
+                <input type="file" 
+                       name="gambar_detail" 
+                       accept="image/*" 
+                       required
+                       class="w-full border border-gray-300 p-2.5 rounded-lg"
+                       onchange="previewImage(event, 'detail-preview')">
+                <img id="detail-preview" 
+                     class="mt-3 hidden w-full h-56 object-cover rounded-lg shadow-md">
+            </div>
         </div>
 
-        <!-- Deskripsi Singkat -->
+        {{-- Deskripsi --}}
         <div>
-            <label for="deskripsi_singkat" class="block font-bold mb-2">Deskripsi Singkat</label>
-            <textarea name="deskripsi_singkat" id="deskripsi_singkat" rows="3" required
-                      class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-maroon focus:outline-none"
-                      placeholder="Ringkasan berita (maks. 200 karakter)"></textarea>
+            <label class="block font-bold mb-2 text-gray-700">
+                Deskripsi Singkat
+            </label>
+            <textarea name="deskripsi_singkat"
+                      rows="3"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon focus:outline-none">{{ old('deskripsi_singkat') }}</textarea>
         </div>
 
-        <!-- Konten Berita -->
+        {{-- Konten --}}
         <div>
-            <label for="konten" class="block font-bold mb-2">Konten Berita</label>
-            <textarea name="konten" id="konten" rows="10" required
-                      class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-maroon focus:outline-none"
-                      placeholder="Tulis konten lengkap berita..."></textarea>
+            <label class="block font-bold mb-2 text-gray-700">
+                Konten Berita
+            </label>
+            <textarea name="konten"
+                      rows="10"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon focus:outline-none">{{ old('konten') }}</textarea>
         </div>
 
-        <div class="flex gap-4 mt-4">
-            <button type="submit"
-                    class="bg-maroon text-white px-6 py-3 rounded-lg hover:bg-maroon-dark transition">Publikasikan</button>
+        {{-- Button --}}
+        <div class="flex gap-4 mt-8 pt-6 border-t border-gray-100">
+              <button type="submit"
+                    class="bg-maroon text-white px-8 py-3 rounded-xl hover:bg-maroon-dark transition font-bold shadow-lg">
+                Publikasikan
+            </button>
+
             <button type="reset"
-                    class="border px-6 py-3 rounded-lg hover:bg-gray-100 transition"
-                    onclick="resetPreviews()">Reset Form</button>
+                    onclick="resetPreviews()"
+                    class="border-2 border-gray-200 px-8 py-3 rounded-xl hover:bg-gray-50 transition font-bold text-gray-600">
+                Reset Form
+            </button>
         </div>
     </form>
 </div>
 
+@endsection
+
+@push('scripts')
 <script>
 function previewImage(event, previewId) {
     const input = event.target;
     const preview = document.getElementById(previewId);
+
     if(input.files && input.files[0]){
         const reader = new FileReader();
         reader.onload = function(e){
@@ -103,25 +163,17 @@ function previewImage(event, previewId) {
             preview.classList.remove('hidden');
         }
         reader.readAsDataURL(input.files[0]);
-    } else {
-        preview.src = '';
-        preview.classList.add('hidden');
     }
 }
 
 function resetPreviews(){
-    ['thumbnail-preview', 'detail-preview'].forEach(id=>{
+    ['thumbnail-preview', 'detail-preview'].forEach(id => {
         const img = document.getElementById(id);
-        img.src = '';
-        img.classList.add('hidden');
+        if(img){
+            img.src = '';
+            img.classList.add('hidden');
+        }
     });
 }
 </script>
-
-<style>
-.bg-maroon { background-color: #8B0000; }
-.bg-maroon-dark { background-color: #6a0000; }
-.text-maroon { color: #8B0000; }
-</style>
-
-@endsection
+@endpush

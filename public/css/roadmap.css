@@ -1,0 +1,43 @@
+/* resources/css/roadmap.css */
+
+/* --- Fade In Animations (Consistent Style) --- */
+@keyframes fadeInMove {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Kelas untuk Fade In yang Halus */
+.animate-fade-in-item {
+    animation: fadeInMove 1.0s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    opacity: 0; 
+    transform: translateY(20px);
+}
+
+/* Animation Delays untuk urutan muncul yang rapi */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.5s; }
+.delay-4 { animation-delay: 0.7s; }
+.delay-5 { animation-delay: 0.9s; }
+.delay-6 { animation-delay: 1.1s; }
+.delay-7 { animation-delay: 1.3s; }
+.delay-8 { animation-delay: 1.5s; }
+.delay-9 { animation-delay: 1.7s; }
+
+/* Table Styling untuk Roadmap Pengabdian */
+.roadmap-table {
+    min-width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #feb2b2; /* red-300 */
+}
+
+.roadmap-table thead {
+    background-color: #9b1c1c; /* red-800 */
+    color: #ffffff;
+}

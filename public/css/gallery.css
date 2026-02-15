@@ -1,0 +1,32 @@
+/* resources/css/gallery.css */
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Tambahan dikit biar keren bray */
+.gallery img:hover {
+    transform: scale(1.05);
+    border-color: #8B0000; /* Warna maroon biar senada sama layout utama */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.upload-form {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    border: 1px dashed #ddd;
+}

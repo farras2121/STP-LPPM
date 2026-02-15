@@ -2,73 +2,16 @@
 
 @section('title', 'Dokumentasi Kegiatan - LPPM STP Bogor')
 
-@section('content')
-    <style>
-        .doc-card {
-            /* Hapus border-left karena tidak cocok dengan layout baru */
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            border-left: 4px solid transparent; /* Tetap pertahankan untuk animasi */
-        }
-        .doc-card:hover {
-            border-left-color: #8B0000;
-            transform: translateX(8px);
-            background: linear-gradient(90deg, #fef2f2 0%, #ffffff 100%);
-            box-shadow: 0 10px 25px rgba(139, 0, 0, 0.1);
-        }
-        /* Style untuk area foto dan konten agar mudah dijangkau oleh hover */
-        .doc-content-link {
-            display: flex;
-            align-items: flex-start;
-            flex-grow: 1;
-        }
-        .doc-content-text {
-            flex-grow: 1;
-            /* Tambahkan sedikit padding kiri untuk jarak dari gambar jika diperlukan */
-            padding-left: 1.5rem; /* setara dengan ml-6 */
-        }
-        .category-badge {
-            background: linear-gradient(135deg, #8B0000 0%, #6d0000 100%);
-            box-shadow: 0 2px 8px rgba(139, 0, 0, 0.3);
-        }
-        .main-title {
-            position: relative;
-            display: inline-block;
-        }
-        .main-title::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 60px;
-            height: 4px;
-            background: linear-gradient(90deg, #8B0000 0%, #dc2626 100%);
-            border-radius: 2px;
-        }
-        .filter-card {
-            background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
-            transition: all 0.3s ease;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #8B0000 0%, #6d0000 100%);
-            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
-            transition: all 0.3s ease;
-        }
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #a30000 0%, #8B0000 100%);
-            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.4);
-            transform: translateY(-2px);
-        }
-        .empty-state {
-            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
-            animation: fadeIn 0.5s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+@push('styles')
+    {{-- Panggil CSS khusus Dokumentasi --}}
+    <link rel="stylesheet" href="{{ asset('css/dokumentasi.css') }}">
+    
 
-    {{-- Alert Messages (Dibiarkan sama) --}}
+@endpush
+
+@section('content')
+
+    {{-- Alert Messages --}}
     @if(session('success'))
         <script>
             document.addEventListener("DOMContentLoaded", function() {
@@ -95,13 +38,13 @@
         </script>
     @endif
 
-    {{-- Header (Dibiarkan sama) --}}
+    {{-- Header --}}
     <div class="mb-8">
         <h1 class="text-4xl font-bold text-gray-900 main-title mb-3">Dokumentasi Kegiatan</h1>
         <p class="text-gray-600 text-sm mt-4">Galeri foto dan dokumentasi kegiatan sekolah</p>
     </div>
 
-    {{-- Filter Section (Dibiarkan sama) --}}
+    {{-- Filter Section --}}
     <div class="filter-card p-6 rounded-2xl shadow-lg border border-red-100 mb-8">
         <form method="GET" action="{{ route('dokumentasi.index') }}">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -141,10 +84,9 @@
         </form>
     </div>
 
-    {{-- Dokumentasi List (Bagian ini yang dimodifikasi) --}}
+    {{-- Dokumentasi List --}}
     <div class="space-y-1">
         @forelse ($dokumentasi as $item)
-            {{-- Tambahkan link artikel mengelilingi konten utama, kecuali tombol aksi --}}
             <article class="doc-card border-b border-gray-200 py-6 px-4 rounded-lg flex justify-between items-start">
                 
                 <a href="{{ route('dokumentasi.show', $item->id) }}" class="doc-content-link">
@@ -170,11 +112,10 @@
                         
                         @if($item->deskripsi)
                             <p class="text-gray-600 text-sm leading-relaxed">
-                                {{ Str::limit($item->deskripsi, 180) }} {{-- Diperpanjang sedikit --}}
+                                {{ Str::limit($item->deskripsi, 180) }}
                             </p>
                         @endif
                         
-                        {{-- Info di bawah judul (Opsional, jika ingin tampilkan info tanpa perlu klik judul) --}}
                         <div class="mt-2 flex items-center gap-3">
                             <span class="category-badge text-xs font-bold text-white uppercase tracking-wider px-3 py-1 rounded-full">
                                 {{ $item->kategori }}
@@ -186,11 +127,8 @@
                     </div>
                 </a>
 
-                {{-- Kolom Aksi (Diposisikan di kanan, di luar link artikel utama) --}}
+                {{-- Kolom Aksi --}}
                 <div class="flex items-center gap-2 ml-6 flex-shrink-0"> 
-                    {{-- Button View (Dihapus karena link sudah ada di judul/gambar) --}}
-                    
-                    {{-- Button Download --}}
                     @if($item->gambar)
                         <a href="{{ asset('storage/' . $item->gambar) }}" 
                             download
@@ -202,7 +140,6 @@
                         </a>
                     @endif
 
-                    {{-- Button Delete (Admin Only) --}}
                     @auth
                         @if(auth()->user()->role === 'admin')
                             <form action="{{ route('admin.dokumentasi.hapus', $item->id) }}" method="POST" class="delete-form">
@@ -230,7 +167,7 @@
         @endforelse
     </div>
 
-    {{-- Pagination (Dibiarkan sama) --}}
+    {{-- Pagination --}}
     @if($dokumentasi->hasPages())
         <div class="mt-8 flex items-center justify-between bg-white p-6 rounded-2xl shadow-lg border border-red-100">
             <p class="text-sm text-gray-600">
@@ -239,55 +176,19 @@
                 dari <span class="font-bold text-red-900">{{ $dokumentasi->total() }}</span> dokumentasi
             </p>
             <div class="flex gap-2">
-                {{-- Previous --}}
-                @if($dokumentasi->onFirstPage())
-                    <span class="px-4 py-2 border-2 border-gray-300 text-gray-400 rounded-lg cursor-not-allowed">
-                        Previous
-                    </span>
-                @else
-                    <a href="{{ $dokumentasi->previousPageUrl() }}" 
-                        class="px-4 py-2 border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-red-900 hover:text-white hover:border-red-900 transition">
-                        Previous
-                    </a>
-                @endif
-
-                {{-- Page Numbers --}}
-                @foreach($dokumentasi->getUrlRange(1, $dokumentasi->lastPage()) as $page => $url)
-                    @if($page == $dokumentasi->currentPage())
-                        <span class="px-4 py-2 bg-red-900 text-white font-semibold rounded-lg">
-                            {{ $page }}
-                        </span>
-                    @else
-                        <a href="{{ $url }}" 
-                            class="px-4 py-2 border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-red-900 hover:text-white hover:border-red-900 transition">
-                            {{ $page }}
-                        </a>
-                    @endif
-                @endforeach
-
-                {{-- Next --}}
-                @if($dokumentasi->hasMorePages())
-                    <a href="{{ $dokumentasi->nextPageUrl() }}" 
-                        class="px-4 py-2 border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-red-900 hover:text-white hover:border-red-900 transition">
-                        Next
-                    </a>
-                @else
-                    <span class="px-4 py-2 border-2 border-gray-300 text-gray-400 rounded-lg cursor-not-allowed">
-                        Next
-                    </span>
-                @endif
+                {{ $dokumentasi->links() }} {{-- Menggunakan default links Laravel --}}
             </div>
         </div>
     @endif
 
-    {{-- SweetAlert2 (Dibiarkan sama) --}}
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@endsection
 
+@push('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         document.querySelectorAll('.btn-delete').forEach(btn => {
             btn.addEventListener('click', function (e) {
                 const form = this.closest('form');
-
                 Swal.fire({
                     title: "Yakin Menghapus?",
                     text: "Dokumentasi yang dihapus tidak bisa dikembalikan.",
@@ -305,5 +206,4 @@
             });
         });
     </script>
-
-@endsection
+@endpush

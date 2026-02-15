@@ -1,0 +1,75 @@
+/* resources/css/jurnal.css */
+
+/* Define Maroon Color */
+.bg-maroon {
+    background-color: #800000;
+}
+
+.text-maroon {
+    color: #800000;
+}
+
+/* Base Styles for Animations */
+.fade-element {
+    opacity: 0 !important;
+    transform: translateY(30px) !important;
+}
+
+.fade-element.show {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Main Title Style with Enhanced Underline */
+.main-title {
+    position: relative;
+    display: inline-block;
+}
+
+.main-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    background: linear-gradient(90deg, #800000 0%, #dc2626 100%); 
+    width: 60px;
+    height: 4px;
+    border-radius: 2px;
+}
+
+/* Enhanced Hover Effects */
+.card-hover {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px rgba(128, 0, 0, 0.25);
+}
+
+/* Gradient Background */
+.gradient-bg {
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+}
+
+/* Shimmer Effect on Hover */
+.shimmer-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s;
+}
+
+.shimmer-effect:hover::before {
+    left: 100%;
+}

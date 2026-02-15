@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
+@vite('resources/css/app.css')
+
 <div class="p-8">
     <h1 class="text-3xl font-bold">Dashboard Admin</h1>
 
